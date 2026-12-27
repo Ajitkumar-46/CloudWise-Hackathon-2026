@@ -1,0 +1,36 @@
+// Prisma schema for CloudWise (Cloud Hackathon 2026 — Problem 2)
+// Database: PostgreSQL (Neon free tier)
+// NOTE: Migrations will be run once Neon DATABASE_URL & DIRECT_URL are configured in .env.local.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// Saved workload scenario and computed advisor output (used in Phase 4).
+model Scenario {
+  id                      String   @id @default(cuid())
+  shareId                 String   @unique @default(cuid())
+  name                    String
+  users                   Int
+  hourlyTraffic           Json
+  storageGb               Float
+  transferOutGb           Float
+  requiresOsControl       Boolean
+  requiresCampusResidency Boolean
+  templateId              String?
+  recommendedService      String?
+  recommendedDeployment   String?
+  recommendationResult    Json?
+  costBreakdown           Json?
+  elasticitySummary       Json?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@index([createdAt(sort: Desc)])
+}

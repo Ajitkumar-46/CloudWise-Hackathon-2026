@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #0f1b3d;
+  --navy-950: #0a1229;
+  --navy-900: #0f1b3d;
+  --navy-800: #162552;
+  --navy-700: #1f336d;
+  --accent-purple: #6d28d9;
+  --accent-purple-soft: #ede9fe;
+  --accent-purple-light: #a78bfa;
+  --surface: #ffffff;
+  --border-subtle: #e4e7f2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-soft: var(--accent-purple-soft);
+  --color-accent-purple-light: var(--accent-purple-light);
+  --color-surface: var(--surface);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
